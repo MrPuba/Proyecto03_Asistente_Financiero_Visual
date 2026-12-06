@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente Financiero Visual</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>Asistente Financiero Visual</h1>
+    <p>Reconocimiento de billetes y monedas en tiempo real</p>
+  </header>
+
+  <nav role="tablist" aria-label="Modo">
+    <button role="tab" id="tabDetect" aria-selected="true">Detectar</button>
+    <button role="tab" id="tabTrain" aria-selected="false">Entrenar</button>
+  </nav>
+
+  <main>
+    <section class="camera">
+      <video id="video" playsinline muted></video>
+      <div id="status" class="status">Cargando modelo…</div>
+    </section>
+
+    <!-- DETECTAR -->
+    <section id="paneDetect" class="pane">
+      <div id="result" class="result" aria-live="assertive">—</div>
+      <div id="totalBox" class="total" hidden>
+        <span>Total acumulado</span>
+        <strong id="total">0</strong>
+      </div>
+
+      <div class="row">
+        <button id="btnCam" class="primary">Iniciar cámara</button>
+        <button id="btnReset" class="ghost" hidden>Reiniciar suma</button>
+      </div>
+
+      <div class="grid">
+        <label>Modo de lectura
+          <select id="mode">
+            <option value="individual">Individual</option>
+            <option value="sum">Suma acumulada</option>
+          </select>
+        </label>
+        <label>Confianza mínima: <b id="confVal">70</b>%
+          <input type="range" id="conf" min="40" max="95" value="70">
+        </label>
+        <label>Repetir cada: <b id="repVal">4</b> s
+          <input type="range" id="rep" min="2" max="15" value="4">
+        </label>
+        <label class="check"><input type="checkbox" id="voice" checked> Voz</label>
+        <label class="check"><input type="checkbox" id="haptic" checked> Vibración</label>
+      </div>
+    </section>
+
+    <!-- ENTRENAR -->
+    <section id="paneTrain" class="pane" hidden>
+      <p class="hint">Muestra cada billete o moneda a la cámara (anverso y reverso, distintos fondos y luz) y mantén presionado <b>Capturar</b>. Captura también la clase <b>Fondo vacío</b> sin ningún billete.</p>
+      <div class="grid">
+        <label>Divisa <select id="selCur"></select></label>
+        <label>Tipo <select id="selKind"><option value="billetes">Billete</option><option value="monedas">Moneda</option></select></label>
+        <label>Denominación <select id="selVal"></select></label>
+      </div>
+      <div class="row">
+        <button id="btnCapture" class="primary">Mantener para capturar</button>
+        <button id="btnBg" class="ghost">Capturar fondo vacío</button>
+      </div>
+      <p id="captureInfo" class="hint"></p>
+
+      <div class="row">
+        <button id="btnSave" class="ghost">Guardar en el navegador</button>
+        <button id="btnExport" class="ghost">Exportar dataset.json</button>
+        <button id="btnImport" class="ghost">Importar</button>
+        <input type="file" id="fileImport" accept="application/json" hidden>
+        <button id="btnClassClear" class="ghost">Borrar clase actual</button>
+        <button id="btnWipe" class="ghost danger">Borrar todo</button>
+      </div>
+      <table id="counts"><thead><tr><th>Clase</th><th>Ejemplos</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+
+  <footer>Procesamiento 100 % local en el dispositivo · Proyecto Final de Inteligencia Artificial</footer>
+
+  <script src="assets/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier@1.2.2/dist/knn-classifier.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
